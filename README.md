@@ -1,120 +1,144 @@
-# 💳 ExpenseTracker
+# Expense Tracker
 
-A clean, modern, full-stack personal finance tracker built with **PHP**, **MySQL**, **HTML**, **CSS**, and **vanilla JavaScript** — no frameworks required.
+A responsive personal finance management web application built with PHP, MySQL/MariaDB, HTML, CSS, and vanilla JavaScript.
 
-![PHP](https://img.shields.io/badge/PHP-8.x-blue)
-![MySQL](https://img.shields.io/badge/MySQL-8.x-orange)
-![License](https://img.shields.io/badge/license-MIT-green)
+Expense Tracker allows users to manage their income and expenses, organize transactions by category, and monitor their financial activity through a dashboard.
 
----
+## Features
 
-## ✨ Features
+- **User Authentication:** User registration, login, password hashing, and session management.
+- **Transaction Management:** Create, view, edit, and delete income and expense records.
+- **Categories:** Predefined income and expense categories.
+- **Dashboard:** Overview of account balance, total income, and total expenses.
+- **Transaction Filtering:** Filter transactions by type, category, and date range.
+- **Responsive Interface:** Desktop sidebar and mobile-friendly navigation.
+- **Dark Mode:** Theme switching with saved user preference.
+- **Form Validation:** Server-side validation and CSRF protection for relevant form submissions.
 
-- 🔐 **User auth** — Registration, login, session-based authentication
-- ➕ **CRUD transactions** — Add, edit, delete income & expense records
-- 🏷️ **Categories** — Pre-seeded income/expense categories with emoji icons
-- 📊 **Dashboard** — Balance, total income, total expenses at a glance
-- 🔍 **Filters** — Filter by type, category, and date range
-- 📱 **Responsive** — Clean sidebar layout on desktop, mobile-friendly topbar
-- 🎨 **Modern UI** — SaaS-style cards, soft shadows, smooth transitions
+## Technology Stack
 
----
+| Component | Technology |
+|---|---|
+| Backend | PHP 8.x |
+| Database | MySQL / MariaDB |
+| Database Access | PDO |
+| Frontend | HTML5, CSS3 |
+| JavaScript | Vanilla JavaScript (ES6+) |
+| Web Server | Apache |
+| Local Development | XAMPP |
 
-## 🗂️ Project Structure
+## Project Structure
 
-```
-expense-tracker/
+```text
+Expense-Tracker/
 ├── assets/
 │   ├── css/
-│   │   └── style.css          # All styles — CSS variables, layout, components
+│   │   └── style.css
 │   └── js/
-│       └── main.js            # Sidebar toggle, modals, category dropdowns
+│       └── main.js
 ├── auth/
-│   ├── login.php              # Login form + session creation
-│   ├── register.php           # Registration form + password hashing
-│   └── logout.php             # Session destroy + redirect
+│   ├── login.php
+│   ├── register.php
+│   └── logout.php
 ├── includes/
-│   ├── db.php                 # PDO connection
-│   ├── auth_check.php         # Guard — redirects unauthenticated users
-│   └── functions.php          # Helpers: getSummary, getTransactions, flash, etc.
+│   ├── db.php
+│   ├── auth_check.php
+│   └── functions.php
 ├── pages/
-│   ├── dashboard.php          # Main dashboard: summary cards + transactions table
-│   ├── add_transaction.php    # Add income/expense form
-│   ├── edit_transaction.php   # Edit existing transaction
-│   └── delete_transaction.php # POST handler for deletes
-├── schema.sql                 # Database schema + seed data
-├── index.php                  # Entry point — redirects to login or dashboard
+│   ├── dashboard.php
+│   ├── add_transaction.php
+│   ├── edit_transaction.php
+│   └── delete_transaction.php
+├── schema.sql
+├── index.php
+├── .gitignore
 └── README.md
 ```
 
----
+## Installation and Setup
 
-## 🚀 Quick Start (XAMPP)
+### Requirements
 
-### 1. Clone / Download
+- PHP 8.x
+- MySQL or MariaDB
+- Apache web server
+- XAMPP or an equivalent local development environment
+
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/expense-tracker.git
-# Place the folder in: C:\xampp\htdocs\expense-tracker
+git clone https://github.com/hashimirafsan/Expense-Tracker.git
 ```
 
-### 2. Import the Database
+Move the project folder into your XAMPP `htdocs` directory:
 
-1. Open **phpMyAdmin** → `http://localhost/phpmyadmin`
-2. Click **Import** tab
-3. Choose `schema.sql` → Click **Go**
-
-### 3. Configure DB Credentials
-
-Open `includes/db.php` and update if needed:
-
-```php
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'expense_tracker');
-define('DB_USER', 'root');
-define('DB_PASS', '');   // set your MySQL password
+```text
+C:\xampp\htdocs\expense-Tracker
 ```
 
-### 4. Open in Browser
+### 2. Create the Database
 
+1. Start Apache and MySQL from the XAMPP Control Panel.
+2. Open phpMyAdmin at `http://localhost/phpmyadmin`.
+3. Create a new database named `expense_tracker`.
+4. Select the newly created database.
+5. Open the Import tab.
+6. Import the project's `schema.sql` file.
+
+The schema creates the required tables and inserts the default transaction categories.
+
+### 3. Configure Database Connection
+
+The application uses PDO for database connectivity.
+
+The database configuration supports environment variables:
+
+```text
+DB_HOST=localhost
+DB_NAME=expense_tracker
+DB_USER=root
+DB_PASS=
 ```
-http://localhost/expense-tracker/
+
+For a default XAMPP installation, the application uses the local development defaults.
+
+For production hosting, configure the database credentials using the hosting provider's environment or private configuration settings. Never commit production credentials to GitHub.
+
+### 4. Run the Application
+
+Open the following address in your browser:
+
+```text
+http://localhost/expense-Tracker/
 ```
 
-You'll be redirected to the login page. Register a new account and start tracking!
+Register a new account and start managing your transactions.
 
----
+## Security Measures
 
-## 🛠️ Tech Stack
+The application includes several security-related practices:
 
-| Layer      | Technology              |
-|------------|-------------------------|
-| Backend    | PHP 8.x (PDO)           |
-| Database   | MySQL 8.x               |
-| Frontend   | HTML5, CSS3 (Variables) |
-| JavaScript | Vanilla ES6+            |
-| Server     | Apache via XAMPP        |
+- Passwords are hashed using PHP's `password_hash()`.
+- Database operations use PDO prepared statements.
+- User-submitted output is escaped using HTML escaping.
+- CSRF tokens are used for protected form submissions.
+- Session IDs are regenerated after successful login.
+- Transaction operations check ownership against the authenticated user.
+- Logout is handled through a POST request with CSRF validation.
+- Database error details are logged rather than displayed to visitors.
 
----
+These measures reduce common application security risks but do not replace a full production security audit.
 
-## 🔒 Security Notes
+## Screenshots
 
-- Passwords hashed with `password_hash()` (bcrypt)
-- All DB queries use **prepared statements** (PDO) — no SQL injection
-- Output escaped with `htmlspecialchars()` — no XSS
-- Delete endpoint requires **POST** method
-- Session regenerated on login
+Screenshots of the application will be added here.
 
----
+- Dashboard
+- Add Transaction
+- Edit Transaction
+- Login
+- Registration
 
-## 📸 Screenshots
+## License
 
-> Dashboard — summary cards, filter panel, transactions table  
-> Add Transaction — type toggle, dynamic category dropdown  
-> Login / Register — clean card layout with validation
-
----
-
-## 📄 License
-
-MIT — free to use, modify, and distribute.
+License information will be added separately if the project is distributed under an open-source license.

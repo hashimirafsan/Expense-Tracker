@@ -1,10 +1,19 @@
-# Dependencies
-vendor/
-node_modules/
 
-# Environment / secrets
+# Dependencies
+/vendor/
+/node_modules/
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
 config.local.php
+
+# Database backups and local exports
+*.sql
+*.sql.gz
+*.dump
+/database-backups/
 
 # IDE files
 .idea/
@@ -12,10 +21,22 @@ config.local.php
 *.swp
 *.swo
 
-# OS
+# Operating system files
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # Logs
 *.log
 error_log
+
+# Temporary files
+*.tmp
+*.bak
+*.old
+
+# Local development files
+.phpunit.cache/
+
+# Keep the clean database schema on GitHub
+!schema.sql

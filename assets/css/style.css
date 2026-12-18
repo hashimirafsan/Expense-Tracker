@@ -829,3 +829,252 @@ html.dark body.auth-page {
   .data-table th:nth-child(4),
   .data-table td:nth-child(4) { display: none; }
 }
+
+/* ============================================================
+   ACCESSIBILITY IMPROVEMENTS
+   ============================================================ */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+button:disabled,
+input:disabled,
+select:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ============================================================
+   EXPENSETRACKER — CUSTOM SVG ICON SYSTEM
+   ============================================================ */
+
+/* General SVG icon behavior */
+.ui-icon,
+.category-icon-svg {
+  display: inline-block;
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+  vertical-align: middle;
+  color: currentColor;
+}
+
+/* App logo */
+.logo-icon {
+  font-size: 0;
+  color: var(--primary);
+}
+
+.logo-icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  display: block;
+}
+
+.logo-icon.small svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.auth-logo .logo-icon {
+  font-size: 0;
+}
+
+/* Sidebar navigation icons */
+.nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  font-size: 0;
+  flex-shrink: 0;
+}
+
+.nav-icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* Theme toggle icons */
+.theme-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  font-size: 0;
+  flex-shrink: 0;
+}
+
+.theme-icon svg,
+.topbar-theme-btn svg {
+  width: 1rem;
+  height: 1rem;
+  display: block;
+}
+
+/* Mobile menu icon */
+.sidebar-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-toggle svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* Summary card icons */
+.summary-icon {
+  font-size: 0;
+}
+
+.summary-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.summary-card.balance .summary-icon {
+  color: var(--primary);
+}
+
+.summary-card.income .summary-icon {
+  color: var(--success);
+}
+
+.summary-card.expense .summary-icon {
+  color: var(--danger);
+}
+
+/* Category icons */
+.category-icon-svg {
+  width: 1rem;
+  height: 1rem;
+  color: currentColor;
+}
+
+/* Transaction action icons */
+.action-btn {
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+.action-btn svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.action-btn:hover {
+  color: var(--primary);
+}
+
+.action-btn.delete:hover {
+  color: var(--danger);
+}
+
+/* Empty state icon */
+.empty-icon {
+  font-size: 0;
+  color: var(--primary);
+  display: flex;
+  justify-content: center;
+  margin-bottom: .875rem;
+}
+
+.empty-icon svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+/* Delete confirmation icon */
+.modal-icon {
+  font-size: 0;
+  color: var(--danger);
+  display: flex;
+  justify-content: center;
+}
+
+.modal-icon svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* Income and expense selection icons */
+.type-btn {
+  font-size: .875rem;
+}
+
+.type-btn svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+}
+
+/* Password visibility icon */
+.toggle-password {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  opacity: .7;
+}
+
+.toggle-password svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.toggle-password:hover {
+  color: var(--primary);
+}
+
+/* Button icons */
+.btn svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+/* Mobile theme button */
+.topbar-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Smooth icon color changes in both themes */
+.ui-icon,
+.category-icon-svg,
+.logo-icon svg {
+  transition: color var(--transition);
+}
+
+/* Keep SVGs aligned with text */
+.nav-link,
+.card-title,
+.category-badge,
+.btn,
+.type-btn {
+  line-height: 1.5;
+}
